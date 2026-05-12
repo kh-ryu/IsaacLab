@@ -15,6 +15,7 @@ inherit from ``isaaclab.terrains.terrains_cfg.TerrainConfig`` and define the fol
 from __future__ import annotations
 
 from dataclasses import MISSING
+import os
 from typing import Literal
 
 from isaaclab.utils import configclass
@@ -127,5 +128,5 @@ class TerrainGeneratorCfg:
     the terrain is generated and stored in the cache. Caching can be used to speed up terrain generation.
     """
 
-    cache_dir: str = "/tmp/isaaclab/terrains"
-    """The directory where the terrain cache is stored. Defaults to "/tmp/isaaclab/terrains"."""
+    cache_dir: str = os.path.join(os.path.expanduser("~"), ".cache", "isaaclab", "terrains")
+    """The directory where the terrain cache is stored. Defaults to "~/.cache/isaaclab/terrains"."""

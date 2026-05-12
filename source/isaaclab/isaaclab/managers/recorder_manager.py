@@ -39,7 +39,9 @@ class RecorderManagerBaseCfg:
 
     dataset_file_handler_class_type: type = HDF5DatasetFileHandler
 
-    dataset_export_dir_path: str = "/tmp/isaaclab/logs"
+    dataset_export_dir_path: str = os.path.join(
+        os.path.expanduser("~"), ".cache", "isaaclab", "logs"
+    )
     """The directory path where the recorded datasets are exported."""
 
     dataset_filename: str = "dataset"

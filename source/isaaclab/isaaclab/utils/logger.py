@@ -26,7 +26,6 @@ from __future__ import annotations
 import logging
 import os
 import sys
-import tempfile
 import time
 from datetime import datetime
 from typing import Literal
@@ -42,7 +41,7 @@ def configure_logging(
     This function defines the default logger for IsaacLab. It adds a stream handler with a colored formatter
     and a rate limit filter. If :attr:`save_logs_to_file` is True, it also adds a file handler to save the logs
     to a file. The log directory can be specified using :attr:`log_dir`. If not provided, the logs will be saved
-    to the temp directory with the sub-directory "isaaclab/logs".
+    under the user's home cache directory with the sub-directory ".cache/isaaclab/logs".
 
     The log file name is formatted as "isaaclab_{datetime.now().strftime('%Y-%m-%d_%H-%M-%S')}.log".
     The log record format is "%(asctime)s [%(filename)s:%(lineno)d] %(levelname)s: %(message)s".
@@ -52,7 +51,7 @@ def configure_logging(
         logging_level: The logging level.
         save_logs_to_file: Whether to save the logs to a file.
         log_dir: The directory to save the logs to. Default is None, in which case the logs
-            will be saved to the temp directory with the sub-directory "isaaclab/logs".
+            will be saved under the user's home cache directory with the sub-directory ".cache/isaaclab/logs".
 
     Returns:
         The root logger.
@@ -78,9 +77,9 @@ def configure_logging(
 
     # add a file handler
     if save_logs_to_file:
-        # if log_dir is not provided, use the temp directory
+        # if log_dir is not provided, use a user-scoped cache directory
         if log_dir is None:
-            log_dir = os.path.join(tempfile.gettempdir(), "isaaclab", "logs")
+            log_dir = os.path.join(os.path.expanduser("~"), ".cache", "isaaclab", "logs")
         # create the log directory if it does not exist
         os.makedirs(log_dir, exist_ok=True)
         # create the log file path

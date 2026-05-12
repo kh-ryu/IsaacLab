@@ -91,7 +91,7 @@ def retrieve_file_path(path: str, download_dir: str | None = None, force_downloa
     elif file_status == 2:
         # resolve download directory
         if download_dir is None:
-            download_dir = tempfile.gettempdir()
+            download_dir = os.path.join(os.path.expanduser("~"), ".cache", "isaaclab", "downloads")
         else:
             download_dir = os.path.abspath(download_dir)
         # create download directory if it does not exist
